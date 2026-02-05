@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CatBlue | عالم القطط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* الأساسيات */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif;}
+body {background:#eef6ff; color:#03396c;}
+
+/* تسجيل الدخول */
+.login{
+    height:100vh; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#6fb1ff,#cfe9ff);
+}
+.login-box{
+    background:#fff; padding:35px; width:380px; border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,.2); text-align:center;
+}
+.login-box h1{color:#1c7ed6;margin-bottom:10px}
+.login-box input, select{
+    width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;
+}
+.login-box button{
+    width:100%; padding:12px; background:#1c7ed6; color:#fff;
+    border:none; border-radius:8px; font-size:16px; cursor:pointer;
+}
+
+/* الموقع */
+.site{display:none;}
+
+/* الهيدر */
+header{
+    background:#1c7ed6; padding:15px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap: wrap;
+}
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+.logo-letter {
+    display: inline-block;
+    background: #fff;
+    color: #1c7ed6;
+    font-weight: bold;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 8px;
+    margin-right: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+nav a{
+    color:white; text-decoration:none; margin-left:18px; font-weight:600; cursor:pointer;
+}
+nav a:hover{text-decoration:underline;}
+
+/* المحتوى */
+.container{padding:40px; max-width:1200px; margin:auto;}
+.section{display:none;}
+.section h2{color:#1c7ed6;margin-bottom:15px;}
+.section p, li{line-height:1.9;margin-bottom:10px;}
+
+/* كروت */
+.cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px; margin-top:20px;
+}
+.card{
+    background:white; border-radius:15px; overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+.card img{
+    width:100%; height:auto; object-fit:contain; display:block;
+    margin:0 auto; max-height:500px;
+}
+.card .content{padding:15px;}
+
+/* منشورات */
+.post{
+    background:white; padding:15px; border-radius:15px; margin-bottom:20px;
+}
+.post img{width:100%; border-radius:10px; margin-bottom:10px;}
+.actions span{margin-left:15px; color:#1c7ed6; font-weight:bold; cursor:pointer;}
+
+/* Media Queries لتحديد القياسات لكل جهاز */
+
+/* هواتف صغيرة (≤480px) */
+@media (max-width: 480px){
+    .login-box{width:90%; padding:25px;}
+    header{flex-direction:column; text-align:center; padding:15px;}
+    nav a{margin:8px 0;}
+    .container{padding:20px;}
+    .cards{grid-template-columns:1fr;}
+}
+
+/* هواتف متوسطة (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px){
+    .login-box{width:300px;}
+    header{flex-direction:column; text-align:center; padding:20px;}
+    nav a{margin:10px 0;}
+    .container{padding:25px;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+}
+
+/* تابلت (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px){
+    .login-box{width:350px;}
+    header{flex-direction:row; justify-content:space-between; padding:20px 30px;}
+    .container{padding:30px;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+}
+
+/* كمبيوتر صغير (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px){
+    .login-box{width:380px;}
+    .container{padding:35px;}
+    .cards{grid-template-columns:repeat(3,1fr);}
+}
+
+/* كمبيوتر كبير (>1440px) */
+@media (min-width: 1441px){
+    .login-box{width:400px;}
+    .container{padding:40px; max-width:1400px;}
+    .cards{grid-template-columns:repeat(4,1fr);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- تسجيل الدخول -->
+<div class="login">
+<div class="login-box">
+<h1>CatBlue 🐱</h1>
+<select>
+<option>العربية</option>
+<option>English</option>
+<option>Français</option>
+</select>
+<input placeholder="اسم المستخدم">
+<input type="password" placeholder="كلمة المرور">
+<button onclick="enter()">دخول</button>
+</div>
+</div>
+
+<div class="site">
+
+<header>
+<div class="logo">
+    <span class="logo-letter">Ca</span> CatBlue
+</div>
+<nav>
+<a onclick="show('home')">الرئيسية</a>
+<a onclick="show('cats')">أنواع القطط</a>
+<a onclick="show('food')">التغذية</a>
+<a onclick="show('health')">الصحة</a>
+<a onclick="show('behavior')">السلوك</a>
+<a onclick="show('care')">التربية</a>
+<a onclick="show('community')">المجتمع</a>
+<a onclick="show('video_ta3limi')">فيديو تعليمي</a>
+<a onclick="show('owner')">صاحب الموقع</a>
+</nav>
+</header>
+
+<!-- الرئيسية -->
+<div class="container section" id="home" style="display:block">
+<h2>ما هو CatBlue؟</h2>
+<p>
+مرحبًا بكم في CatBlue – عالم القطط!
+CatBlue هو موقع عربي احترافي مخصص لكل عشاق القطط ومحبي تربية الحيوانات الأليفة، حيث نسعى لتقديم محتوى غني ومفيد يجمع بين المتعة والمعرفة. هدفنا هو تمكين المربيين والمحبين من فهم قططهم بشكل أفضل، وبناء علاقة صحية وسعيدة مع أصدقائهم الفرويين.
+
+يحتوي موقعنا على معلومات شاملة وموثوقة حول أنواع القطط المختلفة، بما في ذلك القطط الشيرازية، السيامية، والبريطانية وغيرها، مع تفاصيل دقيقة عن طباعها، عاداتها، ومتطلباتها الخاصة. سواء كنت مبتدئًا أو محترفًا، ستجد كل ما تحتاجه من نصائح لتربية قططك بطريقة علمية وصحية.
+
+في CatBlue نقدم أيضًا دليلًا متكاملًا للتغذية، حيث نشرح الأنظمة الغذائية المناسبة لكل مرحلة عمرية، من القطط الصغيرة حتى القطط البالغة وكبار السن. نوضح أنواع الطعام المسموح بها، الكميات الموصى بها، والأطعمة الضارة التي يجب تجنبها، مع نصائح حول تقديم الماء والحفاظ على نظام غذائي متوازن يضمن صحة قطتك وسعادتها.
+
+كما نولي اهتمامًا كبيرًا بـ صحة القطط، فنعرض أفضل الممارسات للعناية اليومية، التطعيمات، مكافحة الطفيليات، وتنظيف الأسنان والعناية بالفراء. نقدم نصائح حول زيارة الطبيب البيطري ومتابعة الحالة الصحية للقطة، مع التركيز على الوقاية والاهتمام المبكر بالأمراض.
+
+ولا ننسى السلوك وتربية القطط: نساعدك على فهم لغة القطة، سلوكها الاجتماعي، والعلامات التي تدل على احتياجاتها ومشاعرها. نقدم إرشادات حول التعامل مع السلوكيات الغريبة أو المزعجة، ونوضح كيف يمكنك تعزيز سلوكيات جيدة من خلال اللعب والتحفيز الإيجابي.
+
+يتميز موقعنا أيضًا بوجود مجتمع محبي القطط حيث يمكن للزوار مشاركة صور قططهم، قصصهم، وأسئلتهم. بالإضافة إلى ذلك، نوفر فيديوهات تعليمية تساعدك على تعلم طرق العناية، التدريب، واللعب مع قطتك بطريقة صحيحة وآمنة.
+
+CatBlue هو أكثر من مجرد موقع، إنه مرجع شامل لكل محبي القطط، يجمع بين المعرفة العلمية، الخبرة العملية، والتجارب الواقعية للمربين. هدفنا هو أن يصبح كل زائر قادرًا على تربية قطته بسعادة، وفهم سلوكها واحتياجاتها، لتعيش علاقة مليئة بالحب والاهتمام.
+
+انضم إلى عالم CatBlue الآن، واكتشف كيف يمكنك أن تجعل حياة قطتك صحية وسعيدة، مع نصائح وأدوات تجعل تجربتك في تربية القطط ممتعة ومثمرة. 🐱💙
+</p>
+</div>
+
+<!-- أنواع القطط -->
+<div class="container section" id="cats">
+<h2>أنواع القطط</h2>
+<div class="cards">
+<div class="card">
+<img src="https://qittacare.com/wp-content/uploads/2025/03/shi_35.webp">
+<div class="content">
+<h3>القط الشيرازي</h3>
+<p>
+القط الشيرازي هو قط هادئ وفاخر، يتميز بفروه الطويل والكثيف ووجهه المستدير وعينيه الواسعتين. يمتاز بطبعه اللطيف والمحب للراحة، ويحب الجلوس والنوم أكثر من النشاط المستمر. يحتاج إلى تمشيط يومي للعناية بفروه وتجنب التشابك، وهو مناسب للعيش داخل المنزل ويكوّن علاقة قوية مع أصحابه إذا حُظي بالاهتمام والعناية اللازمة. 🐱💙
+</p>
+</div>
+</div>
+<div class="card">
+<img src="https://cdn.salla.sa/RAEEzV/HdxK0zl1qhfAjK4d8EdA85RqgUs6MVWWFoVk0qHl.jpg">
+<div class="content">
+<h3>القط السيامي</h3>
+<p>
+القط السيامي هو أحد أشهر أنواع القطط، يتميز بجسمه النحيف وفرائه القصير وعيونه الزرقاء الجميلة. يُعرف بطبعه الاجتماعي والذكي، حيث يحب التفاعل مع البشر ولا يفضّل العزلة. القط السيامي نشيط وكثير المواء، ويعبّر عن احتياجاته بصوت واضح، لذلك يحتاج إلى اهتمام ووقت يومي من صاحبه ليكون سعيدًا ومتوازنًا. 🐱💙
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- التغذية -->
+<div class="container section" id="food">
+<h2>التغذية السليمة</h2>
+<p>
+التغذية هي أساس صحة القط. يجب أن تحتوي وجباته على البروتين الحيواني بشكل أساسي.
+</p>
+<ul>
+<li>الدجاج واللحم المطبوخ بدون توابل</li>
+<li>أطعمة القطط الجافة أو الرطبة</li>
+<li>الماء النظيف طوال اليوم</li>
+<li>تجنب الشوكولاتة والبصل والحليب</li>
+<li>🍼 القطط الصغيرة (من الولادة حتى 2 شهر) الأكل المناسب: حليب مخصّص للقطط فقط ❌ ممنوع حليب البقر عدد الوجبات: 4 إلى 6 مرات في اليوم ملاحظات مهمة: إذا كانت بدون أم → تحتاج تدفئة + حليب خاص لا تعطيها أكل صلب</li>
+<li>🐾 القطط الصغيرة (2 – 6 أشهر) الأكل المناسب: أكل قطط خاص بالصغار (Kitten Food) دجاج أو لحم مطبوخ ومفروم ناعم قليل من الأكل الرطب عدد الوجبات: 3 إلى 4 مرات يوميًا ملاحظات: تحتاج بروتين عالي للنمو الماء متوفر دائمًا</li>
+<li>🐱 القطط البالغة (6 أشهر – 7 سنوات) الأكل المناسب: أكل قطط جاف أو رطب دجاج / سمك مطبوخ بدون ملح مكافآت بكميات قليلة عدد الوجبات: 2 مرات في اليوم ممنوع: الشوكولاتة ❌ البصل والثوم ❌ الأكل المالح أو الحار ❌</li>
+<li>🧓 القطط الكبيرة في السن (7 سنوات فما فوق) الأكل المناسب: أكل خاص بالقطط الكبيرة (Senior) أكل سهل الهضم كميات أقل عدد الوجبات: 2 وجبات خفيفة ملاحظات: راقب الوزن والأسنان زيارة الطبيب بانتظام</li>
+<li>💧 الماء (مهم في كل الأعمار) ماء نظيف دائمًا غيّره يوميًا لا تضعه جنب صندوق الرمل</li>
+<li>⚠️ أشياء ممنوعة على جميع القطط حليب البقر العظام السكر القهوة والشاي الأكل المقلي</li>
+</ul>
+</div>
+
+<!-- الصحة -->
+<div class="container section" id="health">
+<h2>صحة القطط</h2>
+<p>يجب زيارة الطبيب البيطري مرة واحدة على الأقل سنويًا. التطعيمات ضرورية للوقاية من الأمراض. صحة القطط عنصر أساسي لضمان حياة طويلة وسعيدة لها...</p>
+<ul>
+<li>التطعيم ضد السعار</li>
+<li>مكافحة الطفيليات</li>
+<li>تنظيف الأسنان</li>
+</ul>
+</div>
+
+<!-- السلوك -->
+<div class="container section" id="behavior">
+<h2>سلوك القطط</h2>
+<p>🧠 سلوك القطط وفهم تصرفاتها...</p>
+<p>سلوك القطط قد يبدو غامضًا أو غريبًا للبعض، لكنه في الحقيقة لغة كاملة تعبّر بها القطة عن مشاعرها واحتياجاتها. فهم سلوكيات القط يساعد المربي على بناء علاقة قوية معها وتجنب الكثير من المشاكل اليومية مثل الخدش أو المواء الزائد أو العدوانية. المواء هو وسيلة التواصل الأساسية بين القطة والبشر، فالمواء الخفيف قد يعبر عن الجوع أو الرغبة في اللعب، بينما المواء العالي والمستمر قد يدل على التوتر أو الألم أو الحاجة إلى الاهتمام. الخرخرة عادة تعبر عن الراحة والرضا، لكنها أحيانًا تشير إلى محاولة تهدئة نفسها عند المرض أو الخوف. الخدش سلوك طبيعي وضروري لتحديد المنطقة الخاصة بها وشحذ الأظافر والتخفيف من التوتر، لذا من المهم توفير عمود خدش خاص بها لتجنب خدش الأثاث. الاختباء سلوك طبيعي خاصة عند القطط الجديدة أو الخائفة، ولا يجب إجبارها على الخروج، بل تركها تتأقلم بمفردها. فرك الرأس والجسم بالأثاث أو البشر يعني أن القطة تضع رائحتها لتعلن عن منطقتها الآمنة، وهو دليل على الثقة والانتماء. اللعب جزء مهم من سلوك القطط، فهو يعلمها الصيد والتوازن ويساعد على تفريغ الطاقة والتخفيف من الملل، بينما عدم اللعب قد يؤدي إلى سلوكيات غير مرغوبة مثل العض أو التخريب. التنظيف الذاتي باللعق يدل غالبًا على اهتمام القطة بنفسها، لكن الإفراط فيه قد يكون علامة على التوتر أو مشكلة جلدية، ويجب عندها استشارة الطبيب البيطري. لغة الذيل والأذنين تعبر عن الحالة النفسية للقط، فالذيل المرفوع يدل على الثقة والسعادة، والذيل المنتفخ قد يعني الخوف أو الغضب، والأذنان للأمام تدلان على الفضول، أما الأذنان للخلف فقد تعكسان الانزعاج أو التوتر. بعض القطط اجتماعية وتحب اللعب والاحتكاك بالبشر، بينما تفضل أخرى الهدوء والمساحة الخاصة، واحترام شخصية القطة وعدم إجبارها على تصرفات لا تحبها هو مفتاح التربية الناجحة. من علامات القلق أو التوتر عند القطط المواء المستمر أو الصراخ، العض أو الخدش المفرط، عدم الأكل أو الإفراط فيه، واللعق المفرط للفراء. سلوك القطط ليس عشوائيًا، بل هو انعكاس مباشر لحالتها الصحية والنفسية والبيئية، وكلما فهم المربي هذه السلوكيات وتعامل معها بهدوء وصبر، أصبحت العلاقة مع القطة أكثر انسجامًا وسعادة للطرفين.</p>
+</div>
+
+<!-- التربية -->
+<div class="container section" id="care">
+<h2>تربية القطط في المنزل</h2>
+<ul>
+<li>توفير مكان نوم مريح</li>
+<li>صندوق نظافة نظيف دائمًا</li>
+<li>اللعب اليومي</li>
+<li>الصبر وعدم الضرب</li>
+<li>لا تغيّر مكان أكلها وصندوق الفضلات كثيرًا.</li>
+<li>احرص على تنظيف صندوق الفضلات يوميًا.</li>
+<li>قدّم ماءً نظيفًا ومتجددًا دائمًا.</li>
+<li>اختر طعامًا مخصّصًا لعمر قطتك.</li>
+<li>لا تعطيها بقايا طعام الإنسان.</li>
+<li>اشترِ ألعابًا آمنة وغير حادة.</li>
+<li>وفّر عمود خدش لحماية الأثاث.</li>
+<li>راقب سلوك قطتك يوميًا.</li>
+<li>أي تغيّر مفاجئ قد يدل على مشكلة صحية.</li>
+<li>زُر الطبيب البيطري بانتظام.</li>
+<li>التزم بمواعيد التطعيمات.</li>
+<li>نظّف فراء قطتك بانتظام خاصة الطويلة الشعر.</li>
+<li>قص أظافرها عند الحاجة.</li>
+<li>نظّف عيونها وأذنيها بلطف.</li>
+<li>لا تُجبرها على الحمل إن كانت خائفة.</li>
+<li>احترم مساحتها الخاصة.</li>
+</ul>
+</div>
+
+<!-- المجتمع -->
+<div class="container section" id="community">
+<h2>مجتمع CatBlue</h2>
+<div class="post">
+<img src="https://dresszone.techinfus.com/images/article/thumb/715-0/2019/03/vse-o-siamskih-koshkah-45.jpg">
+<p>هذه قطتي عمرها سنة 😻</p>
+<div class="actions">
+<span>❤️ إعجاب</span>
+<span>💬 قطتي أنثى من نوع السيامي الفاتح اللون...</span>
+</div>
+</div>
+</div>
+
+<!-- الفيديو التعليمي -->
+<div class="container section" id="video_ta3limi">
+<h2>فيديو تعليمي</h2>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:15px;box-shadow:0 10px 20px rgba(0,0,0,.1);margin-top:20px;">
+<iframe src="https://www.youtube.com/embed/A56dAIX5Gqk" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" title="فيديو تعليمي" allowfullscreen></iframe>
+</div>
+</div>
+
+<!-- معلومات صاحب الموقع -->
+<div class="container section" id="owner">
+<h2>معلومات صاحب الموقع</h2>
+<ul>
+<li><strong>الاسم:</strong> محمد</li>
+<li><strong>اللقب:</strong> بويوس</li>
+<li><strong>البلد:</strong> الجزائر</li>
+<li><strong>الولاية:</strong> سطيف</li>
+<li><strong>العمر:</strong> 14 سنة</li>
+</ul>
+</div>
+
+<script>
+function enter(){
+    document.querySelector('.login').style.display="none";
+    document.querySelector('.site').style.display="block";
+}
+function show(id){
+    document.querySelectorAll('.section').forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+</script>
+
+</body>
+</html>
